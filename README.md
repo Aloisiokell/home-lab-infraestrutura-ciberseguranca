@@ -102,3 +102,12 @@ Ao final, este repositório deverá demonstrar o processo de construção de um 
 ---
 
 **Projeto de estudo independente – Home Lab de Infraestrutura de Redes, Virtualização e Cibersegurança.**
+
+
+## Evolução prevista
+
+O projeto será desenvolvido por etapas. A arquitetura inicial é uma base de aprendizado e poderá receber melhorias conforme os testes, a disponibilidade de recursos e as necessidades identificadas.
+
+Como expansão futura, está prevista a possibilidade de adicionar **mais um servidor físico dedicado a filmes e séries, servidor de arquivos e armazenamento de backups**. Essa expansão será dimensionada e documentada em etapa própria; não faz parte de uma implantação já concluída.
+
+Veja o [plano de evolução e melhorias](docs/00-projeto/evolucao-e-melhorias.md) para entender as fases, os critérios e os cuidados previstos.
