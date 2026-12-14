@@ -43,7 +43,7 @@ A arquitetura será definida e validada por etapas. A intenção é separar os s
 
 **Atenção:** modelos definitivos, quantidade de servidores, memória, armazenamento, endereçamento IP, VLANs e topologia serão registrados nos documentos de planejamento após validação. Não considerar itens planejados como equipamentos já adquiridos ou serviços já implantados.
 
-## repositório Organização do 
+## Organização do repositório
 
 - `docs/`: documentação técnica, planejamento e procedimentos.
 - `diagrams/`: arquitetura, topologia de rede e virtualização.
