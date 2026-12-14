@@ -15,7 +15,7 @@ Esta pasta reúne o planejamento e os procedimentos técnicos do Home Lab.
 | Pasta | Conteúdo |
 |---|---|
 | `00-projeto/` | Apresentação, objetivos, inventário, cronograma e evolução |
-| `01-infraestrutura/` | Equipamentos, montagem física e rack |
+| `01-infraestrutura/` | Equipamentos, montagem física, rack, energia, cabeamento e custos |
 | `02-mikrotik/` | Roteamento, firewall, NAT e DHCP |
 | `03-switch-vlans/` | Switch gerenciável e segmentação |
 | `04-proxmox/` | Instalação, armazenamento, redes virtuais e VMs |
