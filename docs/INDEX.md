@@ -31,6 +31,7 @@ Este índice reúne os documentos de planejamento, configuração, operação e 
 - [Visão geral dos laboratórios de identidade](05-identidade/00-visao-geral-laboratorios-identidade.md)
 - [Windows Active Directory](05-identidade/01-windows-active-directory.md)
 - [Samba Active Directory independente](05-identidade/02-samba-active-directory.md)
+- [Operação alternada dos laboratórios](05-identidade/03-operacao-alternada-laboratorios.md)
 
 ## 06 — Cibersegurança
 - [Cyber Lab e isolamento](06-ciberseguranca/01-cyber-lab-isolamento.md)
