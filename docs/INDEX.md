@@ -28,6 +28,7 @@ Este índice reúne os documentos de planejamento, configuração, operação e 
 - [Jellyfin](04-servicos/02-jellyfin-servidor-midia.md)
 
 ## 05 — Identidade
+- [Visão geral dos laboratórios de identidade](05-identidade/00-visao-geral-laboratorios-identidade.md)
 - [Windows Active Directory](05-identidade/01-windows-active-directory.md)
 - [Samba Active Directory independente](05-identidade/02-samba-active-directory.md)
 
