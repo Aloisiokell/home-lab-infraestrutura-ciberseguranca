@@ -111,3 +111,10 @@ O projeto será desenvolvido por etapas. A arquitetura inicial é uma base de ap
 Como expansão futura, está prevista a possibilidade de adicionar **mais um servidor físico dedicado a filmes e séries, servidor de arquivos e armazenamento de backups**. Essa expansão será dimensionada e documentada em etapa própria; não faz parte de uma implantação já concluída.
 
 Veja o [plano de evolução e melhorias](docs/00-projeto/evolucao-e-melhorias.md) para entender as fases, os critérios e os cuidados previstos.
+
+
+## Política de backup e recuperação
+
+O projeto também documenta a proteção dos arquivos pessoais, configurações e máquinas virtuais, incluindo frequência, retenção, cópias externas e testes de restauração. Consulte a [Política de Backup](docs/10-backup/politica-de-backup.md) e o [Procedimento de Backup e Restauração](docs/10-backup/procedimento-backup-restauracao.md).
+
+Os parâmetros publicados são uma proposta inicial e serão ajustados após a definição dos equipamentos e da capacidade de armazenamento.
