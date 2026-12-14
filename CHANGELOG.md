@@ -2,6 +2,20 @@
 
 Alterações relevantes do repositório serão registradas neste arquivo.
 
+## [0.4.0] - 2026-12-14
+
+### Adicionado
+- Procedimento de operação alternada entre os laboratórios Windows Active Directory e Samba Active Directory.
+- Regras de inicialização e desligamento, planejamento de recursos, cuidados com DNS/IP, checklist e modelo de registro de sessão.
+
+### Alterado
+- Índice atualizado com o procedimento de operação alternada dos laboratórios de identidade.
+
+### Observações
+- A execução alternada foi planejada para reduzir o consumo de memória RAM na fase inicial.
+- Os dois controladores permanecem independentes e não devem ficar ativos simultaneamente nesta etapa.
+- O procedimento continua em planejamento e deverá ser revisado após a definição de hardware, endereçamento e configuração do Proxmox.
+
 ## [0.3.0] - 2026-12-14
 
 ### Adicionado
