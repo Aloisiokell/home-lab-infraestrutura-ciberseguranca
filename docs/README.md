@@ -24,5 +24,12 @@ Esta pasta reúne o planejamento e os procedimentos técnicos do Home Lab.
 | `07-cyber-lab/` | Laboratório isolado de cibersegurança |
 | `08-monitoramento/` | Zabbix e Grafana |
 | `09-relatorios/` | Relatórios de testes e resultados |
+| `10-backup/` | Política de backup, procedimento de cópia e restauração |
 
 Os documentos serão adicionados conforme as etapas forem planejadas e executadas.
+
+
+## Backup e recuperação
+
+- [Política de Backup e Recuperação de Dados](10-backup/politica-de-backup.md)
+- [Procedimento de Backup e Restauração](10-backup/procedimento-backup-restauracao.md)
