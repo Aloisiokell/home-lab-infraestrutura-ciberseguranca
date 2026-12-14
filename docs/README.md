@@ -8,12 +8,13 @@ Esta pasta reúne o planejamento e os procedimentos técnicos do Home Lab.
 - [Objetivos e escopo](00-projeto/objetivos.md)
 - [Inventário de equipamentos](00-projeto/inventario.md)
 - [Cronograma de implantação](00-projeto/cronograma.md)
+- [Observações do projeto inicial e plano de evolução](00-projeto/evolucao-e-melhorias.md)
 
 ## Organização prevista
 
 | Pasta | Conteúdo |
 |---|---|
-| `00-projeto/` | Apresentação, objetivos, inventário e cronograma |
+| `00-projeto/` | Apresentação, objetivos, inventário, cronograma e evolução |
 | `01-infraestrutura/` | Equipamentos, montagem física e rack |
 | `02-mikrotik/` | Roteamento, firewall, NAT e DHCP |
 | `03-switch-vlans/` | Switch gerenciável e segmentação |
