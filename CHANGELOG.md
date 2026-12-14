@@ -2,6 +2,22 @@
 
 Alterações relevantes do repositório serão registradas neste arquivo.
 
+## [0.3.0] - 2026-12-14
+
+### Adicionado
+- Visão geral dos laboratórios independentes Windows AD DS e Samba AD DC.
+- Procedimentos planejados para instalação, promoção/provisionamento, validação, objetos, políticas, backup e evidências.
+- Referências oficiais Microsoft e Ubuntu/Samba.
+
+### Alterado
+- Índice atualizado com a visão geral dos laboratórios de identidade.
+- Documentação de identidade detalhada com comandos de referência, checklists e limites dos testes sem máquinas clientes.
+
+### Observações
+- Os domínios, hostnames e sistemas operacionais indicados são propostas didáticas, ainda não implantadas.
+- IPs, VLANs e recursos de VM permanecem pendentes da conclusão do dimensionamento e do plano de rede.
+- Não há declaração de aquisição ou instalação concluída.
+
 ## [0.2.0] - 2026-12-14
 
 ### Adicionado
