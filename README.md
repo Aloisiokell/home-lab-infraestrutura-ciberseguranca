@@ -118,3 +118,8 @@ Veja o [plano de evolução e melhorias](docs/00-projeto/evolucao-e-melhorias.md
 O projeto também documenta a proteção dos arquivos pessoais, configurações e máquinas virtuais, incluindo frequência, retenção, cópias externas e testes de restauração. Consulte a [Política de Backup](docs/10-backup/politica-de-backup.md) e o [Procedimento de Backup e Restauração](docs/10-backup/procedimento-backup-restauracao.md).
 
 Os parâmetros publicados são uma proposta inicial e serão ajustados após a definição dos equipamentos e da capacidade de armazenamento.
+
+
+## Planejamento da infraestrutura física
+
+O planejamento técnico da infraestrutura inicial está documentado em [Planejamento Técnico da Infraestrutura Física](docs/01-infraestrutura/planejamento-tecnico-infraestrutura.md). O documento reúne dimensionamento dos Mini PCs, MikroTik, switch gerenciável, mini rack, energia, cabeamento, topologia física e estimativa inicial de custos. Os equipamentos permanecem classificados como planejados até serem adquiridos e validados.
