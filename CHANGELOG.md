@@ -2,6 +2,20 @@
 
 Alterações relevantes do repositório serão registradas neste arquivo.
 
+## [0.7.0] - 2026-12-14
+
+### Adicionado
+- Política geral de arquitetura e segmentação de rede, independente de fabricante.
+- Princípios de menor privilégio, negação por padrão, administração protegida e isolamento do Cyber Lab.
+- Diretrizes de comunicação entre segmentos, responsabilidades por camada, etapas de implantação e matriz mínima de testes.
+
+### Alterado
+- Índice atualizado para incluir a nova política geral de rede.
+
+### Observações
+- A política permanece em planejamento; VLAN IDs, sub-redes, gateways, regras finais e equipamentos serão definidos e validados nas próximas etapas.
+- A compatibilidade dos recursos dependerá dos modelos e versões de hardware/firmware selecionados.
+
 ## [0.6.0] - 2026-12-14
 
 ### Alterado
