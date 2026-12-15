@@ -17,6 +17,7 @@ Este índice reúne os documentos de planejamento, configuração, operação e 
 - [Topologia física e lógica](01-infraestrutura/06-topologia-fisica-logica.md)
 
 ## 02 — Rede
+- [Política geral de arquitetura e segmentação](02-rede/00-politica-geral-arquitetura-segmentacao.md)
 - [Endereçamento IP e VLANs](02-rede/01-plano-enderecamento-vlans.md)
 
 ## 03 — Virtualização
