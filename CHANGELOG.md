@@ -2,6 +2,18 @@
 
 Alterações relevantes do repositório serão registradas neste arquivo.
 
+## [0.6.0] - 2026-12-14
+
+### Alterado
+- Documento do roteador MikroTik ampliado com topologia, critérios técnicos e comparação entre RB5009UG+S+IN, L009UiGS-RM e hEX S (2025).
+- Incluída recomendação provisória do RB5009UG+S+IN e alternativas conforme orçamento.
+- Detalhados os requisitos de VLAN, firewall, isolamento do Cyber Lab, segurança operacional e validação.
+
+### Observações
+- A escolha do MikroTik permanece provisória; compra não autorizada nesta etapa.
+- O RB5009UG+S+IN é a preferência técnica caso o orçamento comporte; o L009UiGS-RM é alternativa intermediária.
+- Modelo e firmware do switch ainda precisam ser definidos para validar a compatibilidade de VLANs.
+
 ## [0.5.0] - 2026-12-14
 
 ### Alterado
