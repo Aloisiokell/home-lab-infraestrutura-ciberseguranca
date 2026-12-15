@@ -2,6 +2,19 @@
 
 Alterações relevantes do repositório serão registradas neste arquivo.
 
+## [0.5.0] - 2026-12-14
+
+### Alterado
+- Documento de dimensionamento dos dois Mini PCs ampliado com requisitos de CPU, RAM, armazenamento, rede e virtualização.
+- Definida a estratégia de operação por cenários no Servidor 2 enquanto houver somente 32 GB de RAM.
+- Incluídos modelos de referência para pesquisa, critérios de avaliação de equipamentos usados e checklist de recebimento.
+
+### Observações
+- A compra continua pendente; os modelos citados são referências e precisam ser validados pelo SKU exato.
+- Os dois Mini PCs devem ser adquiridos com 32 GB de RAM já instalados.
+- O Servidor 2 deverá permitir expansão confirmada para pelo menos 64 GB.
+- Valores de anúncios são referências pontuais, não cotações garantidas.
+
 ## [0.4.0] - 2026-12-14
 
 ### Adicionado
