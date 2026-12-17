@@ -2,6 +2,24 @@
 
 Alterações relevantes do repositório serão registradas neste arquivo.
 
+## [0.8.0] - 2026-12-16
+
+### Alterado
+- Criada uma linha de trabalho simplificada para a Fase 1 com apenas um Mini PC ligado sob demanda.
+- Definido como requisito do Mini PC: Lenovo ThinkCentre Tiny ou LG equivalente, Intel Core i5 de 10ª geração e 32 GB de RAM já instalados.
+- Reorganizado o escopo para MikroTik, switch gerenciável, mini rack, patch panel, Proxmox, Windows AD, Samba AD independente, Cyber Lab isolado, Zabbix, Grafana e backup externo.
+- Transferidos servidor de arquivos pessoal, filmes/séries, segundo servidor físico, OpenMediaVault, Jellyfin e SIEM/SOC pesado para expansão futura.
+- Corrigida a representação do patch panel como componente passivo de terminação, não como equipamento em série entre switch e Mini PC.
+
+### Adicionado
+- Documento principal `docs/00-projeto/escopo-fase-1.md`.
+- Índice reorganizado para distinguir a primeira etapa das expansões futuras.
+
+### Observações
+- Alterações preparadas na branch `simplificacao-fase-inicial`; a branch principal não foi alterada.
+- O projeto continua em planejamento. Não há declaração de compra, instalação ou validação.
+- Com 32 GB, os laboratórios serão executados por cenários alternados; o monitoramento ficará ativo somente enquanto o host estiver ligado.
+
 ## [0.7.0] - 2026-12-14
 
 ### Adicionado

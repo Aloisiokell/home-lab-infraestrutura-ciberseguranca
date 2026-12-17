@@ -1,34 +1,67 @@
-# 06 — Topologia física e lógica
+# Topologia física e lógica — Fase 1
 
-**Status:** Planejamento
+**Status:** Planejamento — um único Mini PC.
 
 ## Objetivo
-Manter diagramas atualizados da infraestrutura e dos fluxos entre segmentos.
+Documentar conexões físicas, redes lógicas e bridges virtuais. Portas, VLAN IDs e endereços serão definidos após seleção dos equipamentos.
 
-## Topologia física prevista
-Internet/ONT ou modem da operadora → MikroTik (firewall/roteamento) → switch gerenciável → Servidor 1, Servidor 2 e demais dispositivos. O AP/roteador Wi-Fi será separado e conectado conforme o desenho final.
+## Topologia física
+~~~text
+             INTERNET
+                |
+          Modem / ONT
+                |
+           WAN MikroTik
+           LAN / Firewall
+                |
+        Switch gerenciável
+           |          |
+           |          +---- Patch cords ---- Patch panel ---- Pontos cabeados
+           |
+        Mini PC
+        Proxmox VE
+~~~
 
-## Segmentos lógicos propostos
-| Segmento | Finalidade | Rede CIDR | Gateway | Observações |
-|---|---|---|---|---|
-| Administração | Gestão de rede e hipervisores | A definir | A definir | Acesso restrito |
-| Serviços pessoais | Arquivos e mídia | A definir | A definir | A definir |
-| Laboratórios | VMs de estudo | A definir | A definir | A definir |
-| Cyber Lab | Kali e alvos vulneráveis | A definir | A definir | Isolamento obrigatório |
-| Wi-Fi/usuários | Dispositivos cotidianos | A definir | A definir | Conforme política |
+O patch panel é passivo. O Mini PC conecta-se ao switch; não é necessário passar pelo patch panel se estiver instalado dentro do rack.
 
-## Regras de comunicação
-- Negar por padrão comunicação entre segmentos quando não necessária.
-- Permitir somente fluxos justificados.
-- Cyber Lab sem acesso à rede doméstica e sem exposição de alvos vulneráveis à Internet.
-- Administração disponível somente a partir de dispositivo/rede autorizada.
-- Registrar exceções e prazo de revisão.
+## Ambientes virtuais
+~~~text
+Mini PC — Proxmox VE
+|
++-- vmbr0: bridge ligada à rede física autorizada
+|   +-- VM Windows Server AD DS (sessão Windows)
+|   +-- VM Linux Samba AD DC (sessão Samba)
+|   +-- VM Zabbix/Grafana (quando necessária)
+|
++-- vmbr1: bridge interna, sem porta física/uplink
+    +-- VM Kali Linux
+    +-- VM alvo de treinamento
+~~~
 
-## Diagramas a produzir
-- Topologia física.
-- Topologia lógica/VLANs.
-- Conexões do mini rack.
-- Redes virtuais do Proxmox e bridges.
+Windows AD e Samba AD são ambientes independentes e serão utilizados em sessões separadas. Kali e alvos vulneráveis permanecem exclusivamente na bridge interna isolada.
+
+## Segmentos lógicos
+| Segmento | Finalidade | CIDR/VLAN |
+|---|---|---|
+| Gerenciamento | Administrar MikroTik, switch e Proxmox | A definir |
+| Rede de estudo | Acesso controlado aos serviços/VMs de identidade | A definir |
+| Cyber Lab | Kali e alvos vulneráveis | Bridge interna sem uplink |
+
+Não criar VLANs sem necessidade. A bridge interna do Cyber Lab é camada adicional de isolamento e não deve ser confundida com VLAN no switch.
+
+## Regras
+- Administração somente a partir de origem autorizada.
+- Negar por padrão tráfego entre segmentos não necessário.
+- Não permitir que alvos vulneráveis alcancem rede doméstica ou Internet.
+- Não criar port forwarding para VMs vulneráveis.
+- Documentar e testar qualquer exceção temporária.
 
 ## Validação
-Registrar testes de conectividade permitida e bloqueada, rota, DNS, DHCP e isolamento. Anexar evidências sanitizadas.
+- [ ] Link WAN e LAN confirmados.
+- [ ] Conectividade MikroTik-switch-Proxmox validada.
+- [ ] DHCP, DNS e rota padrão validados.
+- [ ] Acesso administrativo restrito.
+- [ ] Comunicação necessária nos laboratórios AD validada.
+- [ ] Comunicação Kali-alvo na bridge interna validada.
+- [ ] Ausência de conectividade Cyber Lab para LAN/WAN confirmada.
+- [ ] Diagrama atualizado após mudanças.

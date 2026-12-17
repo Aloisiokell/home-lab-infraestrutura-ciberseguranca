@@ -1,47 +1,45 @@
-# 03 — Switch gerenciável de 8 portas
+# Switch gerenciável — Fase 1
 
-**Status:** Planejamento
+**Status:** Planejamento — modelo pendente.
 
 ## Objetivo
-Selecionar e documentar um switch Gigabit gerenciável, preferencialmente TP-Link, com suporte a VLANs.
+Selecionar um switch gerenciável, preferencialmente TP-Link, para conectar o MikroTik, o Mini PC e os pontos de rede do rack.
 
-## Critérios
-- 8 portas Gigabit Ethernet ou configuração equivalente validada.
-- VLAN 802.1Q.
-- Gerenciamento web ou ferramenta suportada.
-- Configuração de portas access/untagged e trunk/tagged.
-- Espelhamento de porta (útil para estudos, se disponível).
-- Tabela MAC, estatísticas e logs.
-- Fonte e consumo compatíveis com o mini rack.
+## Requisitos
+- 8 portas Gigabit Ethernet como referência inicial.
+- Suporte a VLAN 802.1Q.
+- Gerenciamento protegido.
+- Configuração de portas tagged/untagged ou trunk/access conforme nomenclatura do fabricante.
+- Tabela MAC e estatísticas.
+- Espelhamento de porta é diferencial, não requisito obrigatório.
+- Firmware e recursos compatíveis com o modelo exato.
 
-**Modelo:** A definir. Confirmar se é Easy Smart, Smart ou L2 gerenciável e quais recursos existem no firmware específico.
+Confirmar se é Easy Smart, Smart ou L2 gerenciável e consultar o manual/revisão. Não presumir suporte a ACL, LACP, STP avançado ou port mirroring sem validação.
 
-## Plano de implantação
-1. Registrar modelo, revisão de hardware e firmware.
-2. Atualizar firmware conforme instruções do fabricante.
+## Conexões previstas
+| Porta | Ligação | Configuração |
+|---|---|---|
+| 1 | Uplink para MikroTik | Trunk/tagged se VLANs forem implementadas |
+| 2 | Mini PC Proxmox | Acesso ou trunk conforme desenho final |
+| 3 | Patch panel — ponto 01 | Conforme finalidade |
+| 4–8 | Reserva/pontos adicionais | Identificar após montagem |
+
+O patch panel é passivo. O Mini PC conecta-se ao switch; cada porta do switch pode ser ligada por patch cord à porta correspondente do patch panel.
+
+## Implantação
+1. Registrar modelo, revisão e firmware.
+2. Atualizar firmware conforme fabricante.
 3. Alterar credenciais padrão.
-4. Definir IP de gerenciamento fixo ou reserva DHCP.
-5. Criar VLANs conforme o plano de rede.
-6. Definir porta de uplink como trunk/tagged quando aplicável.
-7. Configurar portas de acesso conforme a função dos dispositivos.
-8. Restringir gerenciamento à VLAN/rede administrativa.
-9. Salvar e exportar configuração, se o modelo permitir.
-
-## Mapa de portas — preencher após instalação
-| Porta | Equipamento | VLAN/modo | Descrição | Estado |
-|---|---|---|---|---|
-| 1 | MikroTik | Trunk/definir | Uplink | Pendente |
-| 2 | Servidor 1 | A definir | Proxmox/serviços | Pendente |
-| 3 | Servidor 2 | A definir | Proxmox/labs | Pendente |
-| 4–8 | A definir | A definir | Expansão/AP/outros | Pendente |
+4. Definir endereço de gerenciamento.
+5. Criar VLANs somente após aprovação do plano de endereçamento.
+6. Configurar uplink e portas de acesso.
+7. Restringir gerenciamento à rede administrativa.
+8. Salvar/exportar configuração, se suportado.
 
 ## Testes
-- [ ] Acesso administrativo restrito.
-- [ ] VLANs criadas e identificadas.
-- [ ] Portas access e trunk validadas.
-- [ ] Dispositivos recebem conectividade esperada.
-- [ ] Isolamento entre segmentos testado.
-- [ ] Configuração salva e cópia armazenada.
-
-## Observações
-A nomenclatura e os recursos variam entre modelos. Não assumir suporte a ACL, LACP, STP avançado ou espelhamento sem verificar o manual do modelo comprado.
+- [ ] Acesso administrativo protegido.
+- [ ] Uplink MikroTik-switch validado.
+- [ ] Mini PC alcança rede autorizada.
+- [ ] VLANs e portas testadas, se implantadas.
+- [ ] Isolamento entre segmentos validado.
+- [ ] Configuração salva e cópia protegida.
