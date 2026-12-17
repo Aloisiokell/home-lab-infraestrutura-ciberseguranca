@@ -9,6 +9,7 @@ Este índice separa a **Fase 1 (laboratório inicial)** das expansões futuras. 
 - [Inventário](00-projeto/inventario.md)
 - [Cronograma](00-projeto/cronograma.md)
 - [Evolução e melhorias futuras](00-projeto/evolucao-e-melhorias.md)
+- [Controle de implantação e critérios de validação](00-projeto/controle-implantacao.md)
 
 ## 01 — Infraestrutura física
 - [Dimensionamento do Mini PC único](01-infraestrutura/01-dimensionamento-minipc.md)
