@@ -1,72 +1,80 @@
-# Home Lab — Infraestrutura de Redes, Virtualização e Cibersegurança
+# Home Lab — Infraestrutura e Cibersegurança
 
 [![Status](https://img.shields.io/badge/status-em%20planejamento-yellow)]()
 [![Virtualização](https://img.shields.io/badge/virtualização-Proxmox%20VE-orange)]()
-[![Áreas](https://img.shields.io/badge/áreas-Infraestrutura%20%7C%20Cibersegurança-blue)]()
+[![Escopo](https://img.shields.io/badge/escopo-laboratório%20inicial-blue)]()
 
-## Sobre o projeto
+## Objetivo
 
-Este repositório documenta o planejamento, a implantação e a evolução de um **Home Lab compacto**, destinado ao estudo prático de infraestrutura de TI, redes, virtualização, administração de servidores e cibersegurança.
+Construir um Home Lab compacto, de baixo custo inicial e totalmente documentado, para estudar redes, firewall, virtualização, administração de identidades Windows/Linux e cibersegurança. O repositório será também um portfólio técnico, com diagramas, procedimentos, testes e evidências.
 
-O projeto será desenvolvido por etapas. Cada atividade deverá possuir objetivo, pré-requisitos, procedimento, testes, evidências, problemas encontrados e aprendizados. O repositório também servirá como portfólio técnico, distinguindo claramente o que está planejado do que foi efetivamente implantado e validado.
+## Escopo da primeira etapa
 
-## Arquitetura prevista
+A primeira etapa terá **um único Mini PC**, ligado somente durante as sessões de estudo:
 
-- **Servidor 1:** serviços pessoais, arquivos, mídia e estratégia de backup.
-- **Servidor 2:** laboratórios técnicos, Windows Active Directory, Samba Active Directory independente, SIEM/SOC e Cyber Lab.
-- **MikroTik:** roteador e firewall físico principal.
-- **Switch gerenciável TP-Link de 8 portas:** conectividade e segmentação por VLANs.
-- **Proxmox VE:** virtualização dos servidores.
-- **Wi-Fi:** equipamento dedicado, separado da função de firewall principal.
-- **Proteção:** nobreak e cópia externa de backup.
+- MikroTik como roteador/firewall principal: NAT, DHCP, regras de firewall, roteamento e VLANs quando necessárias.
+- Switch gerenciável.
+- Mini rack e patch panel para organização física.
+- Um Mini PC Lenovo ThinkCentre Tiny ou LG equivalente, usado, com Intel Core i5 de 10ª geração e 32 GB de RAM instalados.
+- Proxmox VE como plataforma de virtualização.
+- Laboratório Windows Server Active Directory.
+- Laboratório Linux com Samba Active Directory, independente do domínio Windows.
+- Cyber Lab isolado com Kali Linux e máquinas de treinamento vulneráveis.
+- Zabbix e Grafana para monitorar a infraestrutura durante as sessões.
+- Backup das VMs e configurações em disco externo, com procedimento de restauração documentado.
 
-Os Mini PCs serão preferencialmente usados, adquiridos com **32 GB de RAM já instalados**. Para o segundo servidor, será priorizada a possibilidade de expansão para 64 GB ou mais.
+**Os laboratórios serão ligados por cenário, não todos ao mesmo tempo.** Com 32 GB de RAM, Windows AD, Samba AD e Cyber Lab serão utilizados em sessões separadas, respeitando a memória disponível. O SIEM/SOC mais pesado ficará para uma etapa futura.
 
-## Tecnologias e laboratórios previstos
+## O que não faz parte da primeira etapa
 
-| Tecnologia | Finalidade |
-|---|---|
-| Proxmox VE | Virtualização |
-| MikroTik RouterOS | Roteamento, firewall, NAT e VLANs |
-| Windows Server AD | Diretório Windows independente |
-| Samba Active Directory | Diretório Samba independente |
-| OpenMediaVault | Arquivos e compartilhamentos |
-| Jellyfin | Biblioteca pessoal de mídia |
-| Kali Linux + Metasploitable | Exercícios em Cyber Lab isolado |
-| pfSense | Estudos virtuais de firewall |
-| Zabbix + Grafana | Monitoramento e visualização |
-| Wazuh / outras soluções SIEM | Estudos de segurança, conforme recursos |
+- Segundo servidor físico.
+- Servidor permanente de filmes e séries.
+- Servidor de arquivos pessoais sempre ligado.
+- OpenMediaVault e Jellyfin em produção doméstica.
+- Cluster Proxmox, alta disponibilidade ou infraestrutura de escala empresarial.
+- Wazuh/SIEM pesado e Security Onion.
+
+Esses itens ficam registrados como expansão futura, sem interferir no desenho inicial.
+
+## Arquitetura resumida
+
+```text
+Internet / equipamento da operadora
+              |
+        MikroTik (WAN/LAN)
+              |
+      Switch gerenciável
+         |          |
+     Patch panel   Mini PC
+         |        Proxmox VE
+   pontos/cabos      |
+                 VMs por cenário
+          Windows AD | Samba AD
+          Cyber Lab  | Zabbix/Grafana
+```
+
+O patch panel é um ponto passivo de terminação: as portas do switch são ligadas a ele por patch cords, e não é um equipamento que processa ou distribui a rede. O Mini PC poderá ser ligado diretamente ao switch se estiver no rack.
+
+O Cyber Lab terá uma bridge virtual interna sem ligação física à rede doméstica. O isolamento será testado antes de cada exercício.
 
 ## Documentação
 
-Consulte o [Índice completo da documentação](docs/INDEX.md). Ele reúne planejamento físico, rede, virtualização, serviços, identidade, cibersegurança, monitoramento, backup, operação e portfólio.
+Comece pelo [escopo e arquitetura da Fase 1](docs/00-projeto/escopo-fase-1.md) e pelo [índice da documentação](docs/INDEX.md).
 
-## Metodologia
+Cada procedimento deve conter objetivo, pré-requisitos, recursos, passo a passo, testes, evidências, problemas encontrados e resultado. Os estados serão identificados como **Planejado**, **Em execução** ou **Validado**. Criar um documento não significa que o equipamento foi comprado ou que a configuração foi implantada.
 
-Cada laboratório deverá registrar:
-1. Objetivo e escopo.
-2. Pré-requisitos e recursos.
-3. Arquitetura e planejamento.
-4. Instalação e configuração passo a passo.
-5. Testes de validação.
-6. Evidências sanitizadas.
-7. Problemas encontrados e soluções.
-8. Resultados, aprendizados e melhorias futuras.
+## Segurança e backup
 
-## Segurança
+- Utilizar somente sistemas próprios ou ambientes com autorização.
+- Não conectar máquinas vulneráveis do Cyber Lab à rede doméstica ou à Internet.
+- Não publicar senhas, tokens, chaves privadas, backups ou dados pessoais.
+- Sanitizar exports e capturas antes de enviar ao GitHub.
+- Fazer backup das VMs e das configurações do MikroTik/switch para destino externo; snapshots não substituem backup.
+- Testar restaurações e registrar evidências.
 
-- Os testes serão realizados somente em sistemas próprios ou autorizados.
-- Kali e alvos vulneráveis permanecerão em rede isolada, sem exposição acidental à rede doméstica ou à Internet.
-- Não publicar senhas, tokens, chaves privadas, dados pessoais, IPs públicos ou backups com informações sensíveis.
-- Configurações e evidências devem ser revisadas e sanitizadas antes de cada commit.
+## Evolução futura
 
-## Status do projeto
-
-**Fase atual: planejamento e estruturação da documentação.** A criação dos documentos não significa que os equipamentos foram adquiridos ou que os serviços estão instalados. Uma etapa somente será marcada como concluída após execução, testes e registro de evidências.
-
-## Objetivo do portfólio
-
-Apresentar uma infraestrutura de estudos documentada e reproduzível, demonstrando planejamento, configuração, validação, segurança, resolução de problemas e evolução técnica.
+Quando a primeira etapa estiver estável e documentada, avaliar um segundo servidor físico para arquivos pessoais, fotos, documentos, filmes e séries. A expansão será documentada separadamente e não é requisito para iniciar os estudos.
 
 ---
-Projeto de estudo independente — Home Lab de Infraestrutura de Redes, Virtualização e Cibersegurança.
+Projeto de estudo independente — Home Lab de Infraestrutura, Redes e Cibersegurança.
