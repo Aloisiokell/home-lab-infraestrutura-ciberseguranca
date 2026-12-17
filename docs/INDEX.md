@@ -3,6 +3,7 @@
 Este índice separa a **Fase 1 (laboratório inicial)** das expansões futuras. Os documentos são planejamento até que uma execução seja testada e acompanhada de evidências.
 
 ## 00 — Projeto
+- [Documento mestre de infraestrutura — Fase 1](00-projeto/documento-mestre-infraestrutura.md)
 - [Apresentação e visão geral](00-projeto/apresentacao.md)
 - [Escopo técnico da Fase 1 — documento principal](00-projeto/escopo-fase-1.md)
 - [Objetivos](00-projeto/objetivos.md)
